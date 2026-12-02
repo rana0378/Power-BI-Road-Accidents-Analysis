@@ -1,64 +1,265 @@
-# PBI-Road-Acccident-Analysis
 
-## Table of Contents
-* [Introduction](#Introduction)
-* [Dashboard Requirements](#Dashboard-Requirements)
-* [Installation / Usage](#Installation--Usage)
-* [DAX Formulas Used in Measures](#DAX-Formulas-Used-in-Measures)
-* [Bug / Feature Request](#Bug--Feature-Request)
-* [Authors](#Authors)
-  
-## Introduction
-* This project is aimed at developing a Power BI Dashboard for generating insights about road accident data in the United Kingdom.
-* The dataset can be accessed from this link: [Road Accident Data (UK)](https://drive.google.com/drive/folders/1G3BFBOcSn-i-8aJ6c_MgGWJzhYWM_Okb?usp=sharing)
-  
-## Dashboard Requirements
-* Primary KPI's - Total Casualties and Total Accident values for Current Year and YoY Growth
-* Primary KPI's - Total Casualties by Accident Severity for Current Year and YoY Growth
-* Secondary KPI's - Total Casualties with respect to Vehicle Type for Current Year
-* Monthly Trend showing comparison of Casualties for Current Year and Previous Year
-* Casualties by Road Type for Current Year
-* Current Year Casualties by Area/Location & Day/Night
-* Total Casualties and Total Accident by Location
+# Power BI Road Accident Analysis
 
-## Installation / Usage
-* Install Power BI Desktop from Official [Power BI Download Site](https://powerbi.microsoft.com/en-us/downloads/)
-* Download data files from link given in Introduction
-* Clone/download this repository to your local machine
-* Open Dashboard report file (Road Accidents Dashboard.pbix) in Power BI Desktop, to access the dashboard's interactivity 
+## Project Overview
 
-## DAX Formulas Used in Measures
+This project explores road accident data in the United
+Kingdom using Microsoft Power BI to identify accident
+patterns, casualty trends and road safety indicators.
 
-**1. Total Casualties For Current Year and Year on Year Growth**
+The dashboard provides interactive visualisations and
+key performance indicators to support data-driven
+analysis of road accidents.
 
-(a) Current Year To Date Casualties -- CY Casualties Measure
-* `CY Casualties = TOTALYTD(SUM(Data[Number_of_Casualties]), 'Calendar'[Date])`
+---
 
-(b) Previous Year Casualties -- PY Casualties Measure
-* `PY Casualties = CALCULATE(SUM(Data[Number_of_Casualties]), SAMEPERIODLASTYEAR('Calendar'[Date]))`
+## Project Objectives
 
-(c) Year on Year Growth of Casualties - YoY Casualties Measure
-* `YoY Casualties = ([CY Casualties] - [PY Casualties])/[PY Casualties]`
+- Analyse road accident and casualty trends.
+- Identify patterns in accident severity.
+- Compare current-year and previous-year performance.
+- Analyse casualties across different vehicle categories.
+- Investigate geographical accident distributions.
+- Apply DAX calculations for analytical reporting.
+- Explore interactive business intelligence dashboards.
 
-**2. Total Accidents for Current Year and Year on Year Growth**
+---
 
-(a) Current Year Accidents Count -- CY Accidents Count Measure
-*  `CY Accidents Count = TOTALYTD(COUNT(Data[Accident_Index]), 'Calendar'[Date])`
+## Dataset
 
-(b) Previous Year Accidents Count -- PY Accidents Count Measure
-* `PY Accidents Count = CALCULATE(COUNT(Data[Accident_Index]), SAMEPERIODLASTYEAR('Calendar'[Date]))`
+The project uses United Kingdom road accident data
+containing information related to:
 
-(c) Year on Year Growth of Accidents - YoY Accidents Measure
-* `YoY Accidents = ([CY Accidents Count]-[PY Accidents Count])/[PY Accidents Count]`
+- Accident date
+- Accident severity
+- Number of casualties
+- Vehicle type
+- Road type
+- Geographical location
+- Urban and rural areas
+- Lighting conditions
 
+---
 
-## Authors
-* **[Rana Nandy](https://github.com/https://github.com/Rocker0070)**
-    
+## Key Performance Indicators
 
+| KPI | Description |
+|---|---|
+| Total Accidents | Total recorded road accidents |
+| Total Casualties | Total reported casualties |
+| Fatal Casualties | Casualties associated with fatal accidents |
+| Serious Casualties | Casualties associated with serious accidents |
+| Slight Casualties | Casualties associated with slight accidents |
+| YoY Accident Growth | Year-over-year change in accidents |
+| YoY Casualty Growth | Year-over-year change in casualties |
 
+---
 
+## Dashboard Features
 
+### Accident and Casualty Analysis
 
+- Total accidents and casualties
+- Accident severity distribution
+- Casualties by vehicle type
+- Casualties by road type
 
-  
+### Temporal Analysis
+
+- Monthly casualty trends
+- Current-year and previous-year comparisons
+- Year-over-year growth calculations
+
+### Geographical Analysis
+
+- Urban and rural accident distribution
+- Location-based accident analysis
+- Geographical casualty distribution
+
+### Environmental Analysis
+
+- Daylight and night-time casualty comparison
+- Road condition analysis
+
+---
+
+## DAX Measures
+
+### Current-Year Casualties
+
+```dax
+CY Casualties =
+TOTALYTD(
+    SUM(Data[Number_of_Casualties]),
+    'Calendar'[Date]
+)
+```
+
+### Previous-Year Casualties
+
+```dax
+PY Casualties =
+CALCULATE(
+    SUM(Data[Number_of_Casualties]),
+    SAMEPERIODLASTYEAR('Calendar'[Date])
+)
+```
+
+### Year-over-Year Casualty Growth
+
+```dax
+YoY Casualties =
+([CY Casualties] - [PY Casualties])
+    / [PY Casualties]
+```
+
+### Current-Year Accident Count
+
+```dax
+CY Accidents Count =
+TOTALYTD(
+    COUNT(Data[Accident_Index]),
+    'Calendar'[Date]
+)
+```
+
+### Previous-Year Accident Count
+
+```dax
+PY Accidents Count =
+CALCULATE(
+    COUNT(Data[Accident_Index]),
+    SAMEPERIODLASTYEAR('Calendar'[Date])
+)
+```
+
+### Year-over-Year Accident Growth
+
+```dax
+YoY Accidents =
+([CY Accidents Count] - [PY Accidents Count])
+    / [PY Accidents Count]
+```
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Microsoft Power BI | Dashboard development |
+| DAX | Calculated measures and KPIs |
+| Data Modelling | Analytical data organisation |
+| PowerPoint | Dashboard background design |
+| Data Visualisation | Interactive analytical reporting |
+
+---
+
+## Analytical Workflow
+
+```text
+Road Accident Dataset
+          |
+          v
+Data Preparation
+          |
+          v
+Data Modelling
+          |
+          v
+DAX Measures and KPI Calculations
+          |
+          v
+Interactive Power BI Dashboard
+          |
+          v
+Road Safety Insights
+```
+
+---
+
+## Project Files
+
+The downloadable project archive contains:
+
+- Road Accidents Dashboard.pbix
+- Final Dashboard Image.PNG
+- Background For RA.jpg
+- Background For Power BI Project.pptx
+
+The PBIX file contains the Power BI dashboard.
+
+---
+
+## Installation and Usage
+
+1. Install Microsoft Power BI Desktop.
+2. Download and extract the project archive.
+3. Open Road Accidents Dashboard.pbix.
+4. Configure the dataset source if required.
+5. Explore the dashboard using available filters
+   and interactive visualisations.
+
+---
+
+## Business Applications
+
+- Road safety analysis
+- Transportation analytics
+- Accident monitoring
+- Casualty trend analysis
+- Geographical risk analysis
+- Infrastructure planning
+- Business intelligence reporting
+
+---
+
+## Limitations
+
+- Analysis depends on the quality and completeness
+  of the underlying dataset.
+- Historical accident patterns may not accurately
+  represent future accident trends.
+- The dashboard provides descriptive analytics
+  rather than predictive modelling.
+- Dataset refresh may require additional
+  source configuration.
+
+---
+
+## Future Enhancements
+
+- Integrate additional road accident datasets.
+- Incorporate weather and traffic information.
+- Explore predictive accident severity modelling.
+- Implement automated dataset refresh.
+- Develop additional statistical analyses.
+- Integrate machine learning predictions into
+  Power BI dashboards.
+
+---
+
+## Key Learning Areas
+
+- Business Intelligence
+- Data Analysis
+- Data Modelling
+- DAX Calculations
+- Time Intelligence
+- KPI Development
+- Interactive Dashboard Design
+- Analytical Reporting
+
+---
+
+## Repository Maintainer
+
+Rana Nandy
+
+Bachelor of Technology in Computer Science and Engineering
+
+SRM Institute of Science and Technology (SRMIST)
+
+Technical Interests: Artificial Intelligence,
+Machine Learning, Data Analytics and Data Engineering.
+
